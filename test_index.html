@@ -1,0 +1,69 @@
+<header>
+  <h1>Carpool App Backend Smoke Test</h1>
+  <p>Quickly verify core backend API endpoints for authentication, ride management, messaging, and notifications.</p>
+</header>
+
+<main>
+  <section aria-labelledby="auth-test">
+    <h2 id="auth-test">Authentication Endpoint</h2>
+    <button id="auth-check-btn" type="button">Check Authentication Service</button>
+    <pre id="auth-check-result" aria-live="polite" role="region"></pre>
+  </section>
+
+  <section aria-labelledby="rides-test">
+    <h2 id="rides-test">Ride Management Endpoint</h2>
+    <button id="rides-check-btn" type="button">Check Ride Management Service</button>
+    <pre id="rides-check-result" aria-live="polite" role="region"></pre>
+  </section>
+
+  <section aria-labelledby="messaging-test">
+    <h2 id="messaging-test">Messaging Endpoint</h2>
+    <button id="messaging-check-btn" type="button">Check Messaging Service</button>
+    <pre id="messaging-check-result" aria-live="polite" role="region"></pre>
+  </section>
+
+  <section aria-labelledby="notifications-test">
+    <h2 id="notifications-test">Notifications Endpoint</h2>
+    <button id="notifications-check-btn" type="button">Check Notifications Service</button>
+    <pre id="notifications-check-result" aria-live="polite" role="region"></pre>
+  </section>
+</main>
+
+<footer>
+  <small>© 2024 Carpool App Development Team</small>
+</footer>
+
+<script>
+  const baseApiUrl = window.location.origin;
+
+  async function checkEndpoint(path, resultElement) {
+    resultElement.textContent = 'Checking...';
+    try {
+      const response = await fetch(baseApiUrl + path, { method: 'GET', credentials: 'same-origin' });
+      if (!response.ok) {
+        resultElement.textContent = `Error: ${response.status} ${response.statusText}`;
+        return;
+      }
+      const data = await response.json();
+      resultElement.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+      resultElement.textContent = `Fetch failed: ${error.message}`;
+    }
+  }
+
+  document.getElementById('auth-check-btn').addEventListener('click', () => {
+    checkEndpoint('/api/auth/status', document.getElementById('auth-check-result'));
+  });
+
+  document.getElementById('rides-check-btn').addEventListener('click', () => {
+    checkEndpoint('/api/rides/status', document.getElementById('rides-check-result'));
+  });
+
+  document.getElementById('messaging-check-btn').addEventListener('click', () => {
+    checkEndpoint('/api/messaging/status', document.getElementById('messaging-check-result'));
+  });
+
+  document.getElementById('notifications-check-btn').addEventListener('click', () => {
+    checkEndpoint('/api/notifications/status', document.getElementById('notifications-check-result'));
+  });
+</script>
